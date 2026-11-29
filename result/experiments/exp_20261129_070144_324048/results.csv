@@ -1,0 +1,46 @@
+experiment_name,question_id,strategy_name,question,expected_answer,generated_answer,normalized_expected,normalized_generated,is_correct,token_count,latency_seconds,finish_reason,token_budget
+First Managed Experiment,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.1414680780035269,stop,32
+First Managed Experiment,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.11522617500304477,stop,32
+First Managed Experiment,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.13574003599933349,stop,32
+First Managed Experiment,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To find the total cost of 3 notebooks and 2 pens, we need to calculate the cost for each type of item separately and then add them together.",16,to find the total cost of 3 notebooks and 2 pens we need to calculate the cost for each type of item separately and then add them together.,False,32,0.17001639600130147,length,32
+First Managed Experiment,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"Here is the step-by-step solution:
+
+1.  **Identify the starting amount**: John initially has 15 apples.
+2.  **",9,here is the step-by-step solution 1. identify the starting amount john initially has 15 apples. 2.,False,32,0.17013285999928485,length,32
+First Managed Experiment,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To find the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify",60,to find the total number of pencils we need to multiply the number of boxes by the number of pencils in each box. 1. identify,False,32,0.16558739299944136,length,32
+First Managed Experiment,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.12386341199817252,stop,128
+First Managed Experiment,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.12056174199824454,stop,128
+First Managed Experiment,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.13107583000237355,stop,128
+First Managed Experiment,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To find the total cost of 3 notebooks and 2 pens, we need to calculate the cost of the notebooks and the pens separately and then add them together.
+
+**Step 1: Calculate the cost of the notebooks.**
+The cost of one notebook is $4.
+We need to buy 3 notebooks.
+Cost of notebooks = $4 \times 3 = 12$ dollars.
+
+**Step 2: Calculate the cost of the pens.**
+The cost of one pen is $2.
+We need to buy 2 pens.
+Cost of pens = $2 \times 2 = ",16,to find the total cost of 3 notebooks and 2 pens we need to calculate the cost of the notebooks and the pens separately and then add them together. step 1 calculate the cost of the notebooks. the cost of one notebook is 4. we need to buy 3 notebooks. cost of notebooks 4 times 3 12 dollars. step 2 calculate the cost of the pens. the cost of one pen is 2. we need to buy 2 pens. cost of pens 2 times 2,False,128,0.3562071170017589,length,128
+First Managed Experiment,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"To determine how many apples John has left, we need to perform a subtraction.
+
+1.  **Identify the initial amount**: John starts with 15 apples.
+2.  **Identify the amount given away**: John gives 6 apples to Mary.
+3.  **Calculate the remaining amount**: Subtract the number of apples given away from the initial amount.
+    $$15 - 6 = 9$$
+
+John has 9 apples left.
+
+Final answer: 9",9,9,True,104,0.39039965600022697,stop,128
+First Managed Experiment,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To determine the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify the number of boxes:** There are 5 boxes.
+2.  **Identify the number of pencils per box:** Each box contains 12 pencils.
+3.  **Calculate the total:** Multiply the number of boxes by the number of pencils per box.
+    $$5 \times 12 = 60$$
+
+Therefore, there are 60 pencils in total.
+
+Final answer: 60",60,60,True,121,0.34482856300019193,stop,128

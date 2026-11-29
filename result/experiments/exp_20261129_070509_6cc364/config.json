@@ -1,0 +1,17 @@
+{
+    "experiment_id": "exp_20261129_070509_6cc364",
+    "created_at": "2026-11-29T07:05:09.221037+00:00",
+    "status": "completed",
+    "experiment_name": "First Managed Experiments",
+    "dataset_path": "datasets/sample_questions.csv",
+    "selected_strategies": [
+        "Direct Answer",
+        "Chain of Thought"
+    ],
+    "token_budgets": [
+        32,
+        128
+    ],
+    "max_questions": 3,
+    "completed_at": "2026-11-29T07:05:11.990209+00:00"
+}

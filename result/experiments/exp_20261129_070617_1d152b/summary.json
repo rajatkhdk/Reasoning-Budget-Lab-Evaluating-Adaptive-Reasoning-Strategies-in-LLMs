@@ -1,0 +1,95 @@
+{
+    "total_responses": 27,
+    "strategy_metrics": [
+        {
+            "strategy_name": "Direct Answer",
+            "token_budget": 32,
+            "total_questions": 3,
+            "correct_answers": 3,
+            "accuracy": 1.0,
+            "total_tokens": 8,
+            "average_tokens": 2.6666666666666665,
+            "average_latency_seconds": 0.12499507066847097
+        },
+        {
+            "strategy_name": "Chain_of_thought",
+            "token_budget": 32,
+            "total_questions": 3,
+            "correct_answers": 0,
+            "accuracy": 0.0,
+            "total_tokens": 96,
+            "average_tokens": 32.0,
+            "average_latency_seconds": 0.16994957133404873
+        },
+        {
+            "strategy_name": "budget_conscious",
+            "token_budget": 32,
+            "total_questions": 3,
+            "correct_answers": 1,
+            "accuracy": 0.3333333333333333,
+            "total_tokens": 91,
+            "average_tokens": 30.333333333333332,
+            "average_latency_seconds": 0.17552509000112573
+        },
+        {
+            "strategy_name": "Direct Answer",
+            "token_budget": 128,
+            "total_questions": 3,
+            "correct_answers": 3,
+            "accuracy": 1.0,
+            "total_tokens": 8,
+            "average_tokens": 2.6666666666666665,
+            "average_latency_seconds": 0.2011061176660102
+        },
+        {
+            "strategy_name": "Chain_of_thought",
+            "token_budget": 128,
+            "total_questions": 3,
+            "correct_answers": 1,
+            "accuracy": 0.3333333333333333,
+            "total_tokens": 369,
+            "average_tokens": 123.0,
+            "average_latency_seconds": 0.3503760406674701
+        },
+        {
+            "strategy_name": "budget_conscious",
+            "token_budget": 128,
+            "total_questions": 3,
+            "correct_answers": 3,
+            "accuracy": 1.0,
+            "total_tokens": 103,
+            "average_tokens": 34.333333333333336,
+            "average_latency_seconds": 0.1844280603339333
+        },
+        {
+            "strategy_name": "Direct Answer",
+            "token_budget": 256,
+            "total_questions": 3,
+            "correct_answers": 3,
+            "accuracy": 1.0,
+            "total_tokens": 8,
+            "average_tokens": 2.6666666666666665,
+            "average_latency_seconds": 0.11573621866773465
+        },
+        {
+            "strategy_name": "Chain_of_thought",
+            "token_budget": 256,
+            "total_questions": 3,
+            "correct_answers": 3,
+            "accuracy": 1.0,
+            "total_tokens": 398,
+            "average_tokens": 132.66666666666666,
+            "average_latency_seconds": 1.1022218556669638
+        },
+        {
+            "strategy_name": "budget_conscious",
+            "token_budget": 256,
+            "total_questions": 3,
+            "correct_answers": 3,
+            "accuracy": 1.0,
+            "total_tokens": 115,
+            "average_tokens": 38.333333333333336,
+            "average_latency_seconds": 3.611434744001599
+        }
+    ]
+}

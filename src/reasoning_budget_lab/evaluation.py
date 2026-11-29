@@ -43,7 +43,7 @@ class Evaluator:
             answer = match.group(1)
 
         # Remove commas used as thousands separators
-        answer = re.sub(r"(?<=\d),(?=|d)", "", answer)
+        answer = re.sub(r"(?<=\d),(?=\d)", "", answer)
 
         # Remove punctuation and extra whitespace.
         answer = re.sub(r"[^\w\s.-]", "", answer)

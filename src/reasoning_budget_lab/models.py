@@ -29,25 +29,31 @@ class ModelClient(ABC):
 class OpenAICompatibleModelClient(ModelClient):
     """Connects to an OpenAI-compatible chat API."""
 
-    def __init__(self):
+    def __init__(
+        self,
+        api_key: str | None = None,
+        base_url: str | None = None,
+        model_name: str | None = None,
+    ):
         load_dotenv()
 
-        api_key = os.getenv("API_KEY")
-        base_url = os.getenv("API_BASE_URL")
-        self.model_name = os.getenv("API_MODEL")
+        # Use supplied configuration or fall back to .env.
+        self.api_key = api_key or os.getenv("API_KEY")
+        self.base_url = base_url or os.getenv("API_BASE_URL")
+        self.model_name = model_name or os.getenv("API_MODEL")
 
-        if not api_key:
-            raise ValueError("API_KEY is missing from .env")
+        if not self.api_key:
+            raise ValueError("API key is missing.")
 
         if not self.model_name:
-            raise ValueError("API_MODEL is missing from .env")
+            raise ValueError("Model name is missing.")
 
         client_options = {
-            "api_key": api_key,
+            "api_key": self.api_key,
         }
 
-        if base_url:
-            client_options["base_url"] = base_url
+        if self.base_url:
+            client_options["base_url"] = self.base_url
 
         self.client = OpenAI(**client_options)
 

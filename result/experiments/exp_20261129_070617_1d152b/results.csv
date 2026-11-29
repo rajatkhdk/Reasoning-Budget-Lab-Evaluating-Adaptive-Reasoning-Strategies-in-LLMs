@@ -1,0 +1,121 @@
+experiment_name,question_id,strategy_name,question,expected_answer,generated_answer,normalized_expected,normalized_generated,is_correct,token_count,latency_seconds,finish_reason,token_budget
+Reasoning Budget Experiment,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.13027711100221495,stop,32
+Reasoning Budget Experiment,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.11848021800324204,stop,32
+Reasoning Budget Experiment,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.1262278829999559,stop,32
+Reasoning Budget Experiment,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To determine the total cost of 3 notebooks and 2 pens, we need to calculate the cost for each item type separately and then sum them up.
+
+",16,to determine the total cost of 3 notebooks and 2 pens we need to calculate the cost for each item type separately and then sum them up.,False,32,0.17221605500162696,length,32
+Reasoning Budget Experiment,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"To find out how many apples John has left, we need to subtract the number of apples he gave to Mary from the number of apples he originally had.
+
+",9,to find out how many apples john has left we need to subtract the number of apples he gave to mary from the number of apples he originally had.,False,32,0.17111794000084046,length,32
+Reasoning Budget Experiment,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To find the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify",60,to find the total number of pencils we need to multiply the number of boxes by the number of pencils in each box. 1. identify,False,32,0.16651471899967873,length,32
+Reasoning Budget Experiment,q1,budget_conscious,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"3 notebooks cost 3 * 4 = 12 dollars.
+2 pens cost 2 * 2 = 4 dollars.
+Total cost is",16,3 notebooks cost 3 4 12 dollars. 2 pens cost 2 2 4 dollars. total cost is,False,32,0.18930784500116715,length,32
+Reasoning Budget Experiment,q2,budget_conscious,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"John starts with 15 apples and gives away 6. The remaining apples are calculated by subtracting the given apples from the initial amount:
+
+15",9,john starts with 15 apples and gives away 6. the remaining apples are calculated by subtracting the given apples from the initial amount 15,False,32,0.16797851600131253,length,32
+Reasoning Budget Experiment,q3,budget_conscious,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"Total pencils = 5 boxes × 12 pencils/box = 60 pencils.
+
+Final answer: 60",60,60,True,27,0.16928890900089755,stop,32
+Reasoning Budget Experiment,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.12929742200140026,stop,128
+Reasoning Budget Experiment,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.3378458999977738,stop,128
+Reasoning Budget Experiment,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.13617503099885653,stop,128
+Reasoning Budget Experiment,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To find the total cost of 3 notebooks and 2 pens, we need to calculate the cost for each item type separately and then add them together.
+
+**Step 1: Calculate the cost of the notebooks.**
+*   Cost of one notebook = 4 dollars
+*   Quantity of notebooks = 3
+*   Total cost for notebooks = $3 \times 4 = 12$ dollars
+
+**Step 2: Calculate the cost of the pens.**
+*   Cost of one pen = 2 dollars
+*   Quantity of pens = 2
+*   Total cost for pens = $2 \",16,to find the total cost of 3 notebooks and 2 pens we need to calculate the cost for each item type separately and then add them together. step 1 calculate the cost of the notebooks. cost of one notebook 4 dollars quantity of notebooks 3 total cost for notebooks 3 times 4 12 dollars step 2 calculate the cost of the pens. cost of one pen 2 dollars quantity of pens 2 total cost for pens 2,False,128,0.37411885999972583,length,128
+Reasoning Budget Experiment,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"To determine how many apples John has left, we need to perform a subtraction based on the information provided.
+
+1.  **Identify the initial amount**: John starts with 15 apples.
+2.  **Identify the amount given away**: John gives 6 apples to Mary.
+3.  **Calculate the remaining amount**: Subtract the number of apples given away from the initial number of apples.
+    $$15 - 6 = 9$$
+
+So, John has 9 apples left.
+
+Final answer: 9",9,9,True,113,0.31655691000196384,stop,128
+Reasoning Budget Experiment,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To find the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify the given values:**
+    *   Number of boxes = 5
+    *   Number of pencils per box = 12
+
+2.  **Set up the multiplication:**
+    *   Total pencils = Number of boxes × Number of pencils per box
+    *   Total pencils = $5 \times 12$
+
+3.  **Perform the calculation:**
+    *   $5 \times 10 = 50$
+    *",60,to find the total number of pencils we need to multiply the number of boxes by the number of pencils in each box. 1. identify the given values number of boxes 5 number of pencils per box 12 2. set up the multiplication total pencils number of boxes number of pencils per box total pencils 5 times 12 3. perform the calculation 5 times 10 50,False,128,0.36045235200072057,length,128
+Reasoning Budget Experiment,q1,budget_conscious,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"3 notebooks cost 3 * 4 = 12 dollars.
+2 pens cost 2 * 2 = 4 dollars.
+Total cost = 12 + 4 = 16 dollars.
+
+Final answer: 16",16,16,True,52,0.20779902999856859,stop,128
+Reasoning Budget Experiment,q2,budget_conscious,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"15 - 6 = 9
+Final answer: 9",9,9,True,15,0.16543069100225694,stop,128
+Reasoning Budget Experiment,q3,budget_conscious,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"Total pencils = Number of boxes × Pencils per box
+Total pencils = 5 × 12
+Total pencils = 60
+
+Final answer: 60",60,60,True,36,0.18005446000097436,stop,128
+Reasoning Budget Experiment,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.11009669400300481,stop,256
+Reasoning Budget Experiment,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.12355097999898135,stop,256
+Reasoning Budget Experiment,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.11356098200121778,stop,256
+Reasoning Budget Experiment,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To find the total cost of 3 notebooks and 2 pens, we need to calculate the cost of each item type separately and then add them together.
+
+**Step 1: Calculate the cost of the notebooks.**
+The cost of one notebook is $4.
+We need 3 notebooks.
+Cost of notebooks = $3 \times 4 = 12$ dollars.
+
+**Step 2: Calculate the cost of the pens.**
+The cost of one pen is $2.
+We need 2 pens.
+Cost of pens = $2 \times 2 = 4$ dollars.
+
+**Step 3: Calculate the total cost.**
+Total cost = Cost of notebooks + Cost of pens
+Total cost = $12 + 4 = 16$ dollars.
+
+Final answer: 16",16,16,True,173,0.43755541700011236,stop,256
+Reasoning Budget Experiment,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"To find out how many apples John has left, we need to subtract the number of apples he gave away from the number of apples he started with.
+
+1.  **Identify the starting number of apples:** John has 15 apples.
+2.  **Identify the number of apples given away:** John gives 6 apples to Mary.
+3.  **Perform the subtraction:** $15 - 6 = 9$.
+
+John has 9 apples left.
+
+Final answer: 9",9,9,True,106,0.3137816849994124,stop,256
+Reasoning Budget Experiment,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To find the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify the number of boxes**: There are 5 boxes.
+2.  **Identify the number of pencils per box**: Each box contains 12 pencils.
+3.  **Calculate the total**: Multiply the number of boxes by the pencils per box.
+    $$5 \times 12 = 60$$
+
+So, there are 60 pencils in total.
+
+Final answer: 60",60,60,True,119,2.5553284650013666,stop,256
+Reasoning Budget Experiment,q1,budget_conscious,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"Cost of 3 notebooks: 3 * 4 = 12 dollars
+Cost of 2 pens: 2 * 2 = 4 dollars
+Total cost: 12 + 4 = 16 dollars
+
+Final answer: 16",16,16,True,55,7.3992525820031005,stop,256
+Reasoning Budget Experiment,q2,budget_conscious,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"Subtract the apples given away from the initial amount: 15 - 6 = 9.
+
+Final answer: 9",9,9,True,28,3.253184765999322,stop,256
+Reasoning Budget Experiment,q3,budget_conscious,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"Multiply the number of boxes by the number of pencils per box: 5 × 12 = 60.
+
+Final answer: 60",60,60,True,32,0.18186688400237472,stop,256

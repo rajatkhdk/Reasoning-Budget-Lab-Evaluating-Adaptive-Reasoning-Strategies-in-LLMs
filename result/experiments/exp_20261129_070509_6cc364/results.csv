@@ -1,0 +1,45 @@
+experiment_name,question_id,strategy_name,question,expected_answer,generated_answer,normalized_expected,normalized_generated,is_correct,token_count,latency_seconds,finish_reason,token_budget
+First Managed Experiments,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.16402496800219524,stop,32
+First Managed Experiments,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.11051335199954337,stop,32
+First Managed Experiments,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.1133838919995469,stop,32
+First Managed Experiments,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To find the total cost of 3 notebooks and 2 pens, we need to calculate the cost for the notebooks and the pens separately and then add them together",16,to find the total cost of 3 notebooks and 2 pens we need to calculate the cost for the notebooks and the pens separately and then add them together,False,32,0.17613909200008493,length,32
+First Managed Experiments,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"John starts with 15 apples.
+
+He gives 6 apples to Mary.
+
+To find out how many apples John has left, subtract the number of",9,john starts with 15 apples. he gives 6 apples to mary. to find out how many apples john has left subtract the number of,False,32,0.1762557790025312,length,32
+First Managed Experiments,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To find the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify",60,to find the total number of pencils we need to multiply the number of boxes by the number of pencils in each box. 1. identify,False,32,0.18399939200025983,length,32
+First Managed Experiments,q1,Direct Answer,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,16,16,16,True,3,0.11750273999859928,stop,128
+First Managed Experiments,q2,Direct Answer,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,9,9,9,True,2,0.11767393300033291,stop,128
+First Managed Experiments,q3,Direct Answer,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,60,60,60,True,3,0.11792465899998206,stop,128
+First Managed Experiments,q1,Chain_of_thought,A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?,16,"To find the total cost of 3 notebooks and 2 pens, we need to calculate the cost for each item type and then sum them up.
+
+1.  **Calculate the cost of the notebooks:**
+    *   Cost per notebook = $4
+    *   Quantity = 3
+    *   Total cost for notebooks = $4 \times 3 = $12$
+
+2.  **Calculate the cost of the pens:**
+    *   Cost per pen = $2
+    *   Quantity = 2
+    *   Total cost for pens = $2 \times 2 = $4",16,to find the total cost of 3 notebooks and 2 pens we need to calculate the cost for each item type and then sum them up. 1. calculate the cost of the notebooks cost per notebook 4 quantity 3 total cost for notebooks 4 times 3 12 2. calculate the cost of the pens cost per pen 2 quantity 2 total cost for pens 2 times 2 4,False,128,0.43882788499831804,length,128
+First Managed Experiments,q2,Chain_of_thought,John has 15 apples. He gives 6 to Mary. How many apples does John have left?,9,"To find out how many apples John has left, we need to subtract the number of apples he gave away from the number of apples he originally had.
+
+1.  **Identify the starting amount:** John starts with 15 apples.
+2.  **Identify the amount given away:** John gives 6 apples to Mary.
+3.  **Perform the subtraction:** $15 - 6$.
+    *   $15 - 5 = 10$
+    *   $10 - 1 = 9$
+    *   So, $15 - 6 = ",9,to find out how many apples john has left we need to subtract the number of apples he gave away from the number of apples he originally had. 1. identify the starting amount john starts with 15 apples. 2. identify the amount given away john gives 6 apples to mary. 3. perform the subtraction 15 - 6. 15 - 5 10 10 - 1 9 so 15 - 6,False,128,0.36186413100222126,length,128
+First Managed Experiments,q3,Chain_of_thought,A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?,60,"To find the total number of pencils, we need to multiply the number of boxes by the number of pencils in each box.
+
+1.  **Identify the number of boxes**: There are 5 boxes.
+2.  **Identify the number of pencils per box**: There are 12 pencils in each box.
+3.  **Calculate the total**: Multiply 5 by 12.
+    $$5 \times 12 = 60$$
+
+So, there are 60 pencils in total.
+
+Final answer: 60",60,60,True,118,0.6632498859980842,stop,128
