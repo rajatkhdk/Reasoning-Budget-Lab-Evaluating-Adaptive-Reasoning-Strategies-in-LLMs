@@ -13,6 +13,7 @@ class ModelResponse:
     text : str
     token_count : int
     latency_seconds : float
+    finish_reason : str = "unknown"
 
 
 class ModelClient(ABC):
@@ -82,4 +83,5 @@ class OpenAICompatibleModelClient(ModelClient):
             text=generated_text,
             token_count=token_count,
             latency_seconds=latency,
+            finish_reason=response.choices[0].finish_reason or "unknown",
         )

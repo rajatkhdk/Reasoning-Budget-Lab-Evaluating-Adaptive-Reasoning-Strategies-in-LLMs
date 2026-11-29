@@ -33,6 +33,8 @@ class ResultExporter:
             "is_correct",
             "token_count",
             "latency_seconds",
+            "finish_reason",
+            "token_budget",
         ]
 
         with output_path.open(
@@ -62,6 +64,8 @@ class ResultExporter:
                     "is_correct": record.is_correct,
                     "token_count": result.token_count,
                     "latency_seconds": result.latency_seconds,
+                    "finish_reason": result.finish_reason,
+                    "token_budget": result.token_budget,
                 })
 
         return output_path

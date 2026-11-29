@@ -18,6 +18,8 @@ class ExperimentResult:
     generated_answer : str
     token_count : int
     latency_seconds : float
+    token_budget: int
+    finish_reason: str = "unknown"
 
 
 class ExperimentRunner:
@@ -41,7 +43,9 @@ class ExperimentRunner:
             expected_answer=question.answer,
             generated_answer=response.text,
             token_count=response.token_count,
-            latency_seconds=response.latency_seconds
+            latency_seconds=response.latency_seconds,
+            finish_reason=response.finish_reason,
+            token_budget=self.config.max_new_tokens,
         )
 
     def run_experiment(self, questions: Sequence[Question], strategies: Sequence[ReasoningStrategy]) -> list[ExperimentResult]:

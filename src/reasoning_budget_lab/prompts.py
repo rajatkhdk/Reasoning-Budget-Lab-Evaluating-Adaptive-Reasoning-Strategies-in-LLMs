@@ -42,3 +42,18 @@ class ChainOfThoughtStrategy(ReasoningStrategy):
             "Think through the problem step by step."
             "End with 'Final answer: <answer>'."
         )
+
+
+class BudgetConsciousStrategy(ReasoningStrategy):
+    @property
+    def name(self) -> str:
+        return "budget_conscious"
+
+    def build_prompt(self, question: Question) -> str:
+        return (
+            f"Question: {question.question}\n"
+            "Solve this problem efficiently."
+            "Use only a brief explanation with the minimum necessary steps."
+            "Avoid unnecessary details."
+            "End with 'Final answer: <answer>'."
+        )

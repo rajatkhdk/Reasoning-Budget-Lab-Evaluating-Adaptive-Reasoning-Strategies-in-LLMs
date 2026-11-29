@@ -10,6 +10,7 @@ class StrategyMetrics:
     """Stores performance metrics for one reasoning strategy."""
 
     strategy_name: str
+    token_budget: int
     total_questions: int
     correct_answers: int
     accuracy: float
@@ -27,55 +28,57 @@ class MetricsCalculator:
     ) -> list[StrategyMetrics]:
         """Group evaluation records by strategy and calculate metrics."""
 
-        grouped_records = defaultdict(list)
+        groups = defaultdict(list)
 
         for record in records:
-            strategy_name = record.experiment_result.strategy_name
-            grouped_records[strategy_name].append(record)
+            result = record.experiment_result
+            key = (result.strategy_name, result.token_budget)
+            groups[key].append(record)
 
-        strategy_metrics = []
+        metrics = []
 
-        for strategy_name, strategy_records in grouped_records.items():
-            total_questions = len(strategy_records)
+        for (strategy_name, token_budget), group in groups.items():
+            total = len(group)
 
-            correct_answers = sum(
+            correct = sum(
                 record.is_correct
-                for record in strategy_records
+                for record in group
             )
 
             total_tokens = sum(
                 record.experiment_result.token_count
-                for record in strategy_records
+                for record in group
             )
 
             total_latency = sum(
                 record.experiment_result.latency_seconds
-                for record in strategy_records
+                for record in group
             )
 
             accuracy = (
-                correct_answers / total_questions
-                if total_questions > 0
+                correct / total
+                if total
                 else 0.0
             )
 
             average_tokens = (
-                total_tokens / total_questions
-                if total_questions > 0
+                total_tokens / total
+                if total
                 else 0.0
             )
 
             average_latency = (
-                total_latency / total_questions
-                if total_questions > 0
+                total_latency / total
+                if total
                 else 0.0
             )
 
-            strategy_metrics.append(
+            metrics.append(
                 StrategyMetrics(
                     strategy_name=strategy_name,
-                    total_questions=total_questions,
-                    correct_answers=correct_answers,
+                    token_budget=token_budget,
+                    total_questions=total,
+                    correct_answers=correct,
                     accuracy=accuracy,
                     total_tokens=total_tokens,
                     average_tokens=average_tokens,
@@ -83,4 +86,4 @@ class MetricsCalculator:
                 )
             )
 
-        return strategy_metrics
+        return metrics
