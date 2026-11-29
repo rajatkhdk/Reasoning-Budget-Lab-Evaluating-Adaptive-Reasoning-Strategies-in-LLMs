@@ -1,0 +1,12 @@
+question_id,question,answer
+
+q1,"A notebook costs 4 dollars and a pen costs 2 dollars. How much do 3 notebooks and 2 pens cost?",16
+q2,"John has 15 apples. He gives 6 to Mary. How many apples does John have left?",9
+q3,"A shop sells 5 boxes with 12 pencils in each box. How many pencils are there in total?",60
+q4,"Sarah reads 20 pages every day for 5 days. How many pages does she read?",100
+q5,"A bus has 40 passengers. At the next stop, 12 get off and 7 get on. How many passengers are on the bus?",35
+q6,"A farmer has 48 eggs and packs them equally into 6 boxes. How many eggs are in each box?",8
+q7,"A shirt costs 25 dollars. If its price is reduced by 5 dollars, what is the new price?",20
+q8,"There are 8 rows of chairs with 9 chairs in each row. How many chairs are there?",72
+q9,"Tom has 100 dollars and spends 35 dollars on books and 15 dollars on food. How much money does he have left?",50
+q10,"A car travels 60 kilometers per hour for 3 hours. How far does it travel?",180
