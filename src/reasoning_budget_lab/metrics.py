@@ -7,7 +7,7 @@ from reasoning_budget_lab.evaluation import EvaluationRecord
 
 @dataclass
 class StrategyMetrics:
-    """Stores performance metrics for one reasoning strategy."""
+    """Performance metrics for one reasoning strategy and budget."""
 
     strategy_name: str
     token_budget: int
@@ -17,16 +17,17 @@ class StrategyMetrics:
     total_tokens: int
     average_tokens: float
     average_latency_seconds: float
+    evaluated_questions: int
+    incomplete_responses: int
 
 
 class MetricsCalculator:
-    """Calculates and compares metrics across reasoning strategies."""
+    """Calculate performance metrics across reasoning strategies."""
 
     def calculate_by_strategy(
         self,
         records: list[EvaluationRecord],
     ) -> list[StrategyMetrics]:
-        """Group evaluation records by strategy and calculate metrics."""
 
         groups = defaultdict(list)
 
@@ -38,12 +39,20 @@ class MetricsCalculator:
         metrics = []
 
         for (strategy_name, token_budget), group in groups.items():
+
             total = len(group)
+
+            completed = [
+                record for record in group
+                if record.is_complete
+            ]
 
             correct = sum(
                 record.is_correct
-                for record in group
+                for record in completed
             )
+
+            incomplete = total - len(completed)
 
             total_tokens = sum(
                 record.experiment_result.token_count
@@ -55,9 +64,11 @@ class MetricsCalculator:
                 for record in group
             )
 
+            evaluated = len(completed)
+
             accuracy = (
-                correct / total
-                if total
+                correct / evaluated
+                if evaluated
                 else 0.0
             )
 
@@ -83,6 +94,8 @@ class MetricsCalculator:
                     total_tokens=total_tokens,
                     average_tokens=average_tokens,
                     average_latency_seconds=average_latency,
+                    evaluated_questions=evaluated,
+                    incomplete_responses=incomplete,
                 )
             )
 

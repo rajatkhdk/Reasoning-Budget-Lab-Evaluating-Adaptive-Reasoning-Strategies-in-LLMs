@@ -59,6 +59,19 @@ def load_results(file_path):
         .map({"true": True, "false": False})
     )
 
+    if "is_complete" in df.columns:
+        df["is_complete"] = (
+            df["is_complete"]
+            .astype(str)
+            .str.lower()
+            .map({"true": True, "false": False})
+        )
+    else:
+        # Backward compatibility with older experiment CSVs.
+        df["is_complete"] = True
+
+    df["is_complete"] = df["is_complete"].fillna(False)
+
     df["token_budget"] = pd.to_numeric(
         df["token_budget"], errors="coerce"
     )
@@ -466,6 +479,215 @@ if experiments:
 
     if completed_experiments:
 
+
+        # --------------------------------------------------
+        # CROSS-EXPERIMENT COMPARISON
+        # --------------------------------------------------
+
+        st.subheader("Compare Multiple Experiments")
+
+        comparison_options = {
+            item["experiment_id"]: (
+                item.get("experiment_name", "Unnamed")
+                + " — "
+                + item["experiment_id"][:8]
+            )
+            for item in completed_experiments
+        }
+
+        comparison_ids = st.multiselect(
+            "Select experiments to compare",
+            options=list(comparison_options.keys()),
+            format_func=lambda x: comparison_options[x],
+            help="Select two or more completed experiments.",
+        )
+
+        if len(comparison_ids) >= 2:
+
+            comparison_frames = []
+
+            for experiment_id in comparison_ids:
+
+                experiment = next(
+                    item for item in completed_experiments
+                    if item["experiment_id"] == experiment_id
+                )
+
+                results_path = (
+                    Path("results/experiments")
+                    / experiment_id
+                    / "results.csv"
+                )
+
+                if not results_path.exists():
+                    st.warning(
+                        f"Results missing for {experiment_id}"
+                    )
+                    continue
+
+                experiment_df = load_results(results_path)
+
+                experiment_df["experiment_id"] = experiment_id
+                experiment_df["experiment_label"] = (
+                    comparison_options[experiment_id]
+                )
+                experiment_df["model_name"] = experiment.get(
+                    "model_name", "Unknown"
+                )
+                experiment_df["dataset_sha256"] = experiment.get(
+                    "dataset_sha256", "Unknown"
+                )
+
+                comparison_frames.append(experiment_df)
+
+            if len(comparison_frames) >= 2:
+
+                comparison_df = pd.concat(
+                    comparison_frames,
+                    ignore_index=True,
+                )
+
+                # Warn if experiments use different datasets.
+                dataset_versions = comparison_df[
+                    "dataset_sha256"
+                ].nunique()
+
+                if dataset_versions > 1:
+                    st.warning(
+                        "These experiments use different datasets. "
+                        "Their accuracy scores may not be directly "
+                        "comparable."
+                    )
+
+                st.markdown("#### Experiment overview")
+
+                overview = comparison_df[
+                    [
+                        "experiment_label",
+                        "model_name",
+                        "strategy_name",
+                        "token_budget",
+                    ]
+                ].drop_duplicates()
+
+                st.dataframe(
+                    overview,
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+                comparison_summary = (
+                    comparison_df
+                    .groupby(
+                        [
+                            "experiment_label",
+                            "model_name",
+                            "strategy_name",
+                            "token_budget",
+                        ]
+                    )
+                    .agg(
+                        total_questions=("question_id", "count"),
+                        accuracy=("is_correct", "mean"),
+                        average_tokens=("token_count", "mean"),
+                        average_latency=("latency_seconds", "mean"),
+                    )
+                    .reset_index()
+                )
+
+                st.markdown("#### Accuracy comparison")
+
+                accuracy_comparison = px.bar(
+                    comparison_summary,
+                    x="experiment_label",
+                    y="accuracy",
+                    color="strategy_name",
+                    facet_col="token_budget",
+                    barmode="group",
+                    hover_data=["model_name", "total_questions"],
+                    labels={
+                        "experiment_label": "Experiment",
+                        "accuracy": "Accuracy",
+                        "strategy_name": "Strategy",
+                        "token_budget": "Output-token budget",
+                    },
+                )
+
+                accuracy_comparison.update_yaxes(
+                    tickformat=".0%",
+                    range=[0, 1.05],
+                )
+
+                st.plotly_chart(
+                    accuracy_comparison,
+                    use_container_width=True,
+                )
+
+                st.markdown("#### Token consumption comparison")
+
+                token_comparison = px.bar(
+                    comparison_summary,
+                    x="experiment_label",
+                    y="average_tokens",
+                    color="strategy_name",
+                    facet_col="token_budget",
+                    barmode="group",
+                    labels={
+                        "experiment_label": "Experiment",
+                        "average_tokens": "Average completion tokens",
+                        "strategy_name": "Strategy",
+                    },
+                )
+
+                st.plotly_chart(
+                    token_comparison,
+                    use_container_width=True,
+                )
+
+                st.markdown("#### Response latency comparison")
+
+                latency_comparison = px.bar(
+                    comparison_summary,
+                    x="experiment_label",
+                    y="average_latency",
+                    color="strategy_name",
+                    facet_col="token_budget",
+                    barmode="group",
+                    labels={
+                        "experiment_label": "Experiment",
+                        "average_latency": "Average latency (seconds)",
+                        "strategy_name": "Strategy",
+                    },
+                )
+
+                st.plotly_chart(
+                    latency_comparison,
+                    use_container_width=True,
+                )
+
+                st.markdown("#### Detailed comparison data")
+
+                st.dataframe(
+                    comparison_summary,
+                    use_container_width=True,
+                    hide_index=True,
+                )
+
+                comparison_csv = comparison_summary.to_csv(
+                    index=False
+                ).encode("utf-8")
+
+                st.download_button(
+                    "Download Comparison (CSV)",
+                    data=comparison_csv,
+                    file_name="experiment_comparison.csv",
+                    mime="text/csv",
+                )
+
+        elif len(comparison_ids) == 1:
+            st.info("Select at least two experiments to compare.")
+
+
         experiment_ids = [
             item["experiment_id"]
             for item in completed_experiments
@@ -617,12 +839,21 @@ summary = (
     .agg(
         total_questions=("question_id", "count"),
         correct_answers=("is_correct", "sum"),
-        accuracy=("is_correct", "mean"),
+        evaluated_questions=("is_complete", "sum"),
+        incomplete_responses=(
+            "is_complete",
+            lambda values: (~values).sum()
+        ),
         average_tokens=("token_count", "mean"),
         average_latency=("latency_seconds", "mean"),
     )
     .reset_index()
 )
+
+summary["accuracy"] = (
+    summary["correct_answers"]
+    / summary["evaluated_questions"].replace(0, float("nan"))
+).fillna(0)
 
 
 # --------------------------------------------------
@@ -751,6 +982,9 @@ display_columns = [
         "is_correct",
         "latency_seconds",
         "finish_reason",
+        "evaluation_status",
+        "is_complete",
+        "extracted_answer",
     ]
     if column in filtered_df.columns
 ]

@@ -1,21 +1,21 @@
+
 import csv
 from pathlib import Path
 
 from reasoning_budget_lab.evaluation import EvaluationRecord
 
+
 class ResultExporter:
-    """Exports expeeriment results and evaluation data to csv."""
+    """Export experiment results and evaluation data to CSV."""
 
     @staticmethod
     def export_csv(
         records: list[EvaluationRecord],
         output_path: str | Path,
     ) -> Path:
-        """Save evaluation records to a CSV file."""
 
         output_path = Path(output_path)
 
-        # Create the output directory if it doesn't exist.
         output_path.parent.mkdir(
             parents=True,
             exist_ok=True,
@@ -28,9 +28,12 @@ class ResultExporter:
             "question",
             "expected_answer",
             "generated_answer",
+            "extracted_answer",
             "normalized_expected",
             "normalized_generated",
             "is_correct",
+            "evaluation_status",
+            "is_complete",
             "token_count",
             "latency_seconds",
             "finish_reason",
@@ -42,6 +45,7 @@ class ResultExporter:
             newline="",
             encoding="utf-8",
         ) as file:
+
             writer = csv.DictWriter(
                 file,
                 fieldnames=fieldnames,
@@ -50,6 +54,7 @@ class ResultExporter:
             writer.writeheader()
 
             for record in records:
+
                 result = record.experiment_result
 
                 writer.writerow({
@@ -59,9 +64,12 @@ class ResultExporter:
                     "question": result.question,
                     "expected_answer": result.expected_answer,
                     "generated_answer": result.generated_answer,
+                    "extracted_answer": record.extracted_answer,
                     "normalized_expected": record.normalized_expected,
                     "normalized_generated": record.normalized_generated,
                     "is_correct": record.is_correct,
+                    "evaluation_status": record.evaluation_status,
+                    "is_complete": record.is_complete,
                     "token_count": result.token_count,
                     "latency_seconds": result.latency_seconds,
                     "finish_reason": result.finish_reason,
