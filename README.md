@@ -103,7 +103,7 @@ Reasoning_Budget_Lab/
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/rajatkhdk/Reasoning-Budget-Lab-Evaluating-Adaptive-Reasoning-Strategies-in-LLMs
 cd Reasoning_Budget_Lab
 ```
 
