@@ -48,15 +48,74 @@ class ExperimentRunner:
             token_budget=self.config.max_new_tokens,
         )
 
-    def run_experiment(self, questions: Sequence[Question], strategies: Sequence[ReasoningStrategy]) -> list[ExperimentResult]:
-        """Run multiple questions using multiple strategies."""
+    # def run_experiment(self, questions: Sequence[Question], strategies: Sequence[ReasoningStrategy]) -> list[ExperimentResult]:
+    #     """Run multiple questions using multiple strategies."""
+
+    #     selected_questions = questions[:self.config.max_questions]
+
+    #     results = []
+
+    #     for strategy in strategies:
+    #         for question in selected_questions:
+    #             result = self.run_question(question=question, strategy=strategy)
+    #             results.append(result)
+    #     return results
+
+
+    def run_experiment(
+        self,
+        questions: Sequence[Question],
+        strategies: Sequence[ReasoningStrategy],
+    ) -> list[ExperimentResult]:
+        """Run questions and display live experiment progress."""
 
         selected_questions = questions[:self.config.max_questions]
 
+        total_requests = len(selected_questions) * len(strategies)
+        completed_requests = 0
+
         results = []
 
+        print(
+            f"\nStarting {total_requests} requests "
+            f"(budget: {self.config.max_new_tokens})",
+            flush=True,
+        )
+
         for strategy in strategies:
+            print(
+                f"\nStrategy: {strategy.name}",
+                flush=True,
+            )
+
             for question in selected_questions:
-                result = self.run_question(question=question, strategy=strategy)
+                print(
+                    f"[{completed_requests + 1}/{total_requests}] "
+                    f"Processing {question.question_id}...",
+                    flush=True,
+                )
+
+                result = self.run_question(
+                    question=question,
+                    strategy=strategy,
+                )
+
                 results.append(result)
+                completed_requests += 1
+
+                print(
+                    f"[{completed_requests}/{total_requests}] "
+                    f"Completed | "
+                    f"Tokens: {result.token_count} | "
+                    f"Latency: {result.latency_seconds:.2f}s | "
+                    f"Finish: {result.finish_reason}",
+                    flush=True,
+                )
+
+        print(
+            f"\nBudget {self.config.max_new_tokens} completed. "
+            f"{completed_requests}/{total_requests} requests finished.",
+            flush=True,
+        )
+
         return results

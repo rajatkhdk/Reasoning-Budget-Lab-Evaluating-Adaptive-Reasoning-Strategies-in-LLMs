@@ -203,13 +203,28 @@ def run_experiment(
         raise
 
 
-def main():
+# def main():
 
+#     run_experiment(
+#         dataset_path="datasets/sample_questions.csv",
+#         selected_strategies=list(STRATEGY_OPTIONS.keys()),
+#         token_budgets=[32, 128, 256],
+#         max_questions=3,
+#     )
+
+def main():
     run_experiment(
-        dataset_path="datasets/sample_questions.csv",
-        selected_strategies=list(STRATEGY_OPTIONS.keys()),
-        token_budgets=[32, 128, 256],
-        max_questions=3,
+        dataset_path="datasets/benchmarks/gsm8k_test.csv",
+        selected_strategies=[
+            "Direct Answer",
+            "Chain of Thought",
+            "Budget Conscious",
+        ],
+        token_budgets=[32, 128],
+        max_questions=100,
+        experiment_name="GSM8K Reasoning Budget Study",
+        model_name="qwen/qwen3.8-27b",
+        # random_seed=42,
     )
 
 
